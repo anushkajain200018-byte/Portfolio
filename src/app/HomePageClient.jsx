@@ -26,6 +26,7 @@ import journeySchoolStage from '../assets/journey/school-stage.jpg';
 // Topmate pages for the two offers. Visitors pay and book there.
 const TOPMATE = {
     guide: 'https://topmate.io/anushka_jain10/2149716',
+    workbook: 'https://topmate.io/anushka_jain10/2428526',
     coaching: 'https://topmate.io/anushka_jain10/2367815',
 };
 
@@ -44,8 +45,26 @@ const HERO = {
     reassurance: 'Booked and paid securely on Topmate.',
 };
 
-// The two ways to work with Anushka, shown right under the hero.
+// The ways to work with Anushka, shown right under the hero.
 const offers = [
+    {
+        id: 'workbook',
+        icon: Sparkles,
+        kind: 'Workbook',
+        meta: '46 printable pages · Instant download',
+        title: 'The Rebirth Workbook 2027',
+        badge: 'New for 2027',
+        lead: 'Close 2026 and step into 2027 as the new you, one honest page at a time.',
+        points: [
+            'Look back on 2026 and let go of what you are done carrying',
+            'Meet the new you: your identity, values and non-negotiables',
+            'Set three big goals and plan your first 90 days',
+            'A 30-day reset, a habit tracker and monthly check-ins for all of 2027',
+        ],
+        price: '₹799',
+        cta: 'Get the workbook',
+        href: TOPMATE.workbook,
+    },
     {
         id: 'guide',
         icon: BookOpen,
@@ -88,8 +107,8 @@ const offerByID = Object.fromEntries(offers.map((offer) => [offer.id, offer]));
 
 // Proof strip under the hero. Items with an href are links.
 const proof = [
-    { stat: '58,000+', label: 'on LinkedIn', href: 'https://www.linkedin.com/in/anushka-jain-408b81211/' },
-    { stat: '39,000+', label: 'on Instagram', href: 'https://www.instagram.com/anushkajaiinn/' },
+    { stat: '60,000+', label: 'on LinkedIn', href: 'https://www.linkedin.com/in/anushka-jain-408b81211/' },
+    { stat: '60,000+', label: 'on Instagram', href: 'https://www.instagram.com/anushkajaiinn/' },
     { stat: '4.9 / 5', label: 'on Topmate', href: 'https://topmate.io/anushka_jain10/' },
     { stat: '200+', label: 'people spoken to, one to one' },
 ];
@@ -508,7 +527,7 @@ export default function HomePage() {
             <section id="work-with-me" className={`py-16 md:py-24 scroll-mt-16 ${pinkSection}`}>
                 <div className="container mx-auto px-6">
                     <motion.div
-                        className="max-w-5xl mx-auto"
+                        className="max-w-6xl mx-auto"
                         variants={fadeInUp}
                         initial="hidden"
                         whileInView="visible"
@@ -518,9 +537,9 @@ export default function HomePage() {
                             Start Your Rebirth
                         </h2>
                         <p className="text-center text-lg md:text-xl text-gray-700 leading-relaxed max-w-2xl mx-auto mb-12">
-                            Two ways to begin. Pick the one that feels right for you today.
+                            Three ways to begin. Pick the one that feels right for you today.
                         </p>
-                        <div className="grid md:grid-cols-2 gap-8 md:gap-10">
+                        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10">
                             {offers.map((offer) => {
                                 const Icon = offer.icon;
                                 return (
@@ -552,11 +571,11 @@ export default function HomePage() {
                                                 </li>
                                             ))}
                                         </ul>
-                                        <div className="mt-8 pt-6 border-t border-anushka-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                                        <div className="mt-8 pt-6 border-t border-anushka-100 flex flex-col sm:flex-row lg:flex-col sm:items-center lg:items-start sm:justify-between gap-4">
                                             <p className="text-4xl font-bold text-gray-900 leading-none">{offer.price}</p>
                                             <OfferLink
                                                 offer={offer}
-                                                className="py-3.5 px-7 text-base shadow-lg hover:shadow-xl"
+                                                className="py-3.5 px-7 text-base whitespace-nowrap shadow-lg hover:shadow-xl"
                                             />
                                         </div>
                                     </article>
@@ -865,9 +884,9 @@ export default function HomePage() {
                             Ready for Your Rebirth?
                         </h2>
                         <p className="text-gray-600 text-lg mb-10">
-                            Book your 1:1 coaching call, or start today with the Rebirth Reset guide.
+                            Book your 1:1 coaching call, start 2027 with the Rebirth Workbook, or begin today with the Rebirth Reset guide.
                         </p>
-                        <div className="flex flex-col sm:flex-row sm:justify-center gap-4 max-w-xs sm:max-w-none mx-auto">
+                        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:justify-center gap-4 max-w-xs sm:max-w-none mx-auto">
                             <OfferLink
                                 offer={offerByID.coaching}
                                 label={`Book your call · ${offerByID.coaching.price}`}
@@ -876,6 +895,12 @@ export default function HomePage() {
                             <OfferLink
                                 offer={offerByID.guide}
                                 label={`Get the guide · ${offerByID.guide.price}`}
+                                variant="secondary"
+                                className="py-[14px] px-8 text-base"
+                            />
+                            <OfferLink
+                                offer={offerByID.workbook}
+                                label={`Get the workbook · ${offerByID.workbook.price}`}
                                 variant="secondary"
                                 className="py-[14px] px-8 text-base"
                             />
