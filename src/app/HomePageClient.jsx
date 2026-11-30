@@ -3,10 +3,10 @@
 import React from 'react';
 import Image from 'next/image';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, BookOpen, Check, Sparkles, Video } from 'lucide-react';
+import { ArrowRight, Check, Sparkles, Video } from 'lucide-react';
 
 import TestimonialsSection from '../components/TestimonialsSection';
-import EmailSignup from '../components/EmailSignup';
+import EmailSignup, { EmailSignupForm } from '../components/EmailSignup';
 
 import profileBackground from '../assets/new-profile-backgroud.jpg';
 import storyPortrait from '../assets/Linkedin_Profile_4.png';
@@ -43,7 +43,8 @@ const HERO = {
     headline: ['Turn your pain', 'into power.'],
     support:
         'Rebirth means reborn. Whoever you are and wherever you are starting from, we help you rebuild your life and build one you are proud of.',
-    reassurance: 'Booked and paid securely on Topmate.',
+    reassurance: 'Free. One short note a day. Unsubscribe anytime.',
+    signupLead: 'Get my free Rebirth notes in your inbox:',
 };
 
 // The ways to work with Anushka, shown right under the hero.
@@ -51,38 +52,20 @@ const offers = [
     {
         id: 'workbook',
         icon: Sparkles,
-        kind: 'Workbook',
-        meta: '46 printable pages · Instant download',
-        title: 'The Rebirth Workbook 2027',
-        badge: 'New for 2027',
-        lead: 'Close 2026 and step into 2027 as the new you, one honest page at a time.',
-        points: [
-            'Look back on 2026 and let go of what you are done carrying',
-            'Meet the new you: your identity, values and non-negotiables',
-            'Set three big goals and plan your first 90 days',
-            'A 30-day reset, a habit tracker and monthly check-ins for all of 2027',
-        ],
-        price: '₹799',
-        cta: 'Get the workbook',
-        href: TOPMATE.workbook,
-    },
-    {
-        id: 'guide',
-        icon: BookOpen,
         kind: 'Guide',
-        meta: 'Digital guide · Instant access',
+        meta: '46 printable pages · Instant download',
         title: 'The Rebirth Reset',
         badge: 'Best seller',
-        lead: 'A practical guide for anyone who has outgrown their current life and is ready to build their next chapter.',
+        lead: 'Let go of the old you and step into the new you, one honest page at a time.',
         points: [
-            'Identify what is no longer working in your life',
-            'Let go of an identity that no longer feels like you',
-            'Get clear on the person you are becoming',
-            'Turn your vision into a practical 30-day action plan',
+            'Look back on your year and let go of what you are done carrying',
+            'Meet the new you: your identity, values and non-negotiables',
+            'Set three big goals and plan your first 90 days',
+            'A 30-day reset, a habit tracker and monthly check-ins',
         ],
-        price: '₹299',
+        price: '₹399',
         cta: 'Get the guide',
-        href: TOPMATE.guide,
+        href: TOPMATE.workbook,
     },
     {
         id: 'coaching',
@@ -294,21 +277,12 @@ export default function HomePage() {
         </motion.button>
     );
 
-    // The two hero buttons go straight to Topmate.
+    // The hero leads with the email sign-up, so every visitor can join the list first.
     const heroOffers = (
-        <>
-            <OfferLink
-                offer={offerByID.coaching}
-                label="Book a 1:1 coaching call"
-                className="py-4 px-8 text-base shadow-[0_8px_32px_rgba(236,72,153,0.38)] hover:shadow-[0_14px_44px_rgba(236,72,153,0.48)]"
-            />
-            <OfferLink
-                offer={offerByID.guide}
-                label={`Get the guide · ${offerByID.guide.price}`}
-                variant="secondary"
-                className="py-[14px] px-8 text-base"
-            />
-        </>
+        <div className="w-full max-w-md">
+            <p className="text-sm font-semibold text-gray-700 mb-3">{HERO.signupLead}</p>
+            <EmailSignupForm />
+        </div>
     );
 
     const headlineLines = HERO.headline.map((line) => (
@@ -420,7 +394,7 @@ export default function HomePage() {
                                 onClick={scrollToOffers}
                                 className="mt-3 text-sm text-anushka-600 underline underline-offset-4"
                             >
-                                See what is included
+                                See the guide and 1:1 coaching
                             </button>
                         </motion.div>
                     </div>
@@ -481,7 +455,7 @@ export default function HomePage() {
                                         onClick={scrollToOffers}
                                         className="text-gray-500 hover:text-anushka-500 transition-colors underline underline-offset-4"
                                     >
-                                        See what is included
+                                        See the guide and 1:1 coaching
                                     </button>
                                 </p>
                             </motion.div>
@@ -520,74 +494,6 @@ export default function HomePage() {
                         );
                     })}
                 </ul>
-            </section>
-
-            <EmailSignup />
-
-            {/* ══════════════════════════════════════════════════════════
-                WORK WITH ME — the guide and the 1:1 coaching call
-            ══════════════════════════════════════════════════════════ */}
-            <section id="work-with-me" className={`py-16 md:py-24 scroll-mt-16 ${pinkSection}`}>
-                <div className="container mx-auto px-6">
-                    <motion.div
-                        className="max-w-6xl mx-auto"
-                        variants={fadeInUp}
-                        initial="hidden"
-                        whileInView="visible"
-                        viewport={{ once: true, amount: 0.1 }}
-                    >
-                        <h2 className={`${sectionHeading} text-center mb-4`}>
-                            Start Your Rebirth
-                        </h2>
-                        <p className="text-center text-lg md:text-xl text-gray-700 leading-relaxed max-w-2xl mx-auto mb-12">
-                            Three ways to begin. Pick the one that feels right for you today.
-                        </p>
-                        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10">
-                            {offers.map((offer) => {
-                                const Icon = offer.icon;
-                                return (
-                                    <article
-                                        key={offer.id}
-                                        className="relative flex flex-col bg-white rounded-3xl p-7 md:p-9 border border-anushka-200/70 shadow-[0_10px_40px_rgba(236,72,153,0.10)]"
-                                    >
-                                        <span className="absolute -top-3 left-7 bg-gradient-to-r from-anushka-500 to-rose-500 text-white text-xs font-semibold tracking-[0.14em] uppercase px-3 py-1 rounded-full">
-                                            {offer.badge}
-                                        </span>
-                                        <div className="flex items-center gap-3">
-                                            <span className="w-11 h-11 rounded-2xl bg-anushka-50 text-anushka-600 flex items-center justify-center shrink-0">
-                                                <Icon className="w-5 h-5" aria-hidden="true" />
-                                            </span>
-                                            <span className="text-sm font-semibold text-gray-600">{offer.meta}</span>
-                                        </div>
-                                        <p className="mt-6 text-xs font-semibold tracking-[0.18em] uppercase text-anushka-500">
-                                            {offer.kind}
-                                        </p>
-                                        <h3 className="mt-1 text-2xl md:text-3xl font-bold font-serif text-gray-900">
-                                            {offer.title}
-                                        </h3>
-                                        <p className="mt-4 text-lg text-gray-700 leading-relaxed">{offer.lead}</p>
-                                        <ul className="mt-6 space-y-3 flex-1">
-                                            {offer.points.map((point) => (
-                                                <li key={point} className="flex items-start gap-3">
-                                                    <Check className="w-5 h-5 text-anushka-500 mt-1 shrink-0" aria-hidden="true" />
-                                                    <span className="text-gray-700 text-base md:text-lg">{point}</span>
-                                                </li>
-                                            ))}
-                                        </ul>
-                                        <div className="mt-8 pt-6 border-t border-anushka-100 flex flex-col sm:flex-row lg:flex-col sm:items-center lg:items-start sm:justify-between gap-4">
-                                            <p className="text-4xl font-bold text-gray-900 leading-none">{offer.price}</p>
-                                            <OfferLink
-                                                offer={offer}
-                                                className="py-3.5 px-7 text-base whitespace-nowrap shadow-lg hover:shadow-xl"
-                                            />
-                                        </div>
-                                    </article>
-                                );
-                            })}
-                        </div>
-                        <p className="mt-8 text-center text-sm text-gray-500">{HERO.reassurance}</p>
-                    </motion.div>
-                </div>
             </section>
 
             {/* ══════════════════════════════════════════════════════════
@@ -872,6 +778,74 @@ export default function HomePage() {
             <TestimonialsSection />
 
             {/* ══════════════════════════════════════════════════════════
+                WORK WITH ME — the guide and the 1:1 coaching call
+            ══════════════════════════════════════════════════════════ */}
+            <section id="work-with-me" className={`py-16 md:py-24 scroll-mt-16 ${pinkSection}`}>
+                <div className="container mx-auto px-6">
+                    <motion.div
+                        className="max-w-6xl mx-auto"
+                        variants={fadeInUp}
+                        initial="hidden"
+                        whileInView="visible"
+                        viewport={{ once: true, amount: 0.1 }}
+                    >
+                        <h2 className={`${sectionHeading} text-center mb-4`}>
+                            Start Your Rebirth
+                        </h2>
+                        <p className="text-center text-lg md:text-xl text-gray-700 leading-relaxed max-w-2xl mx-auto mb-12">
+                            Two ways to begin. Pick the one that feels right for you today.
+                        </p>
+                        <div className="grid md:grid-cols-2 gap-8 md:gap-10 max-w-4xl mx-auto">
+                            {offers.map((offer) => {
+                                const Icon = offer.icon;
+                                return (
+                                    <article
+                                        key={offer.id}
+                                        className="relative flex flex-col bg-white rounded-3xl p-7 md:p-9 border border-anushka-200/70 shadow-[0_10px_40px_rgba(236,72,153,0.10)]"
+                                    >
+                                        <span className="absolute -top-3 left-7 bg-gradient-to-r from-anushka-500 to-rose-500 text-white text-xs font-semibold tracking-[0.14em] uppercase px-3 py-1 rounded-full">
+                                            {offer.badge}
+                                        </span>
+                                        <div className="flex items-center gap-3">
+                                            <span className="w-11 h-11 rounded-2xl bg-anushka-50 text-anushka-600 flex items-center justify-center shrink-0">
+                                                <Icon className="w-5 h-5" aria-hidden="true" />
+                                            </span>
+                                            <span className="text-sm font-semibold text-gray-600">{offer.meta}</span>
+                                        </div>
+                                        <p className="mt-6 text-xs font-semibold tracking-[0.18em] uppercase text-anushka-500">
+                                            {offer.kind}
+                                        </p>
+                                        <h3 className="mt-1 text-2xl md:text-3xl font-bold font-serif text-gray-900">
+                                            {offer.title}
+                                        </h3>
+                                        <p className="mt-4 text-lg text-gray-700 leading-relaxed">{offer.lead}</p>
+                                        <ul className="mt-6 space-y-3 flex-1">
+                                            {offer.points.map((point) => (
+                                                <li key={point} className="flex items-start gap-3">
+                                                    <Check className="w-5 h-5 text-anushka-500 mt-1 shrink-0" aria-hidden="true" />
+                                                    <span className="text-gray-700 text-base md:text-lg">{point}</span>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                        <div className="mt-8 pt-6 border-t border-anushka-100 flex flex-col sm:flex-row lg:flex-col sm:items-center lg:items-start sm:justify-between gap-4">
+                                            <p className="text-4xl font-bold text-gray-900 leading-none">{offer.price}</p>
+                                            <OfferLink
+                                                offer={offer}
+                                                className="py-3.5 px-7 text-base whitespace-nowrap shadow-lg hover:shadow-xl"
+                                            />
+                                        </div>
+                                    </article>
+                                );
+                            })}
+                        </div>
+                        <p className="mt-8 text-center text-sm text-gray-500">Booked and paid securely on Topmate.</p>
+                    </motion.div>
+                </div>
+            </section>
+
+            <EmailSignup />
+
+            {/* ══════════════════════════════════════════════════════════
                 8. READY — the two offers, one last time
             ══════════════════════════════════════════════════════════ */}
             <section id="ready" className="py-16 md:py-24 bg-white scroll-mt-16">
@@ -887,7 +861,7 @@ export default function HomePage() {
                             Ready for Your Rebirth?
                         </h2>
                         <p className="text-gray-600 text-lg mb-10">
-                            Book your 1:1 coaching call, start 2027 with the Rebirth Workbook, or begin today with the Rebirth Reset guide.
+                            Book your 1:1 coaching call, or begin today with the Rebirth Reset guide.
                         </p>
                         <div className="flex flex-col sm:flex-row sm:flex-wrap sm:justify-center gap-4 max-w-xs sm:max-w-none mx-auto">
                             <OfferLink
@@ -896,14 +870,8 @@ export default function HomePage() {
                                 className="py-4 px-8 text-base shadow-lg hover:shadow-xl"
                             />
                             <OfferLink
-                                offer={offerByID.guide}
-                                label={`Get the guide · ${offerByID.guide.price}`}
-                                variant="secondary"
-                                className="py-[14px] px-8 text-base"
-                            />
-                            <OfferLink
                                 offer={offerByID.workbook}
-                                label={`Get the workbook · ${offerByID.workbook.price}`}
+                                label={`Get the guide · ${offerByID.workbook.price}`}
                                 variant="secondary"
                                 className="py-[14px] px-8 text-base"
                             />
