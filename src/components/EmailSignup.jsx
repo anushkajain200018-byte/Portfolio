@@ -7,7 +7,7 @@ import { Mail, Check } from 'lucide-react';
 const BREVO_FORM_URL =
     'https://cf0f7e13.sibforms.com/serve/MUIFANWiEX6G8MaDR5erzBGFK2hhuZXYTp6WkWhMuXCWYxHF6zlmnuv1KGRlgm5s3YvlhFRnia39pDQ6QT8agmSvqrC1aLHBYmvoVQXa7BzOd23olkkXrrv9sBmSKMC44bVeCEZZtDlmI3NaFz-w8h-iMehJuxWDiTN_ICM-vfh5A1FzLFnrjgU__cD9UOrzg9c44zK8uBchVUdm';
 
-export default function EmailSignup() {
+export function EmailSignupForm({ align = 'left' }) {
     const [email, setEmail] = useState('');
     const [status, setStatus] = useState('idle'); // idle | sending | done | error
 
@@ -31,6 +31,48 @@ export default function EmailSignup() {
         }
     };
 
+    const center = align === 'center' ? 'mx-auto' : '';
+
+    if (status === 'done') {
+        return (
+            <p className={`inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 font-semibold text-anushka-700 shadow ${center}`} role="status">
+                <Check className="h-5 w-5" aria-hidden="true" />
+                You&apos;re in 🤍 Your first Rebirth note is on its way.
+            </p>
+        );
+    }
+
+    return (
+        <div>
+            <form onSubmit={onSubmit} className={`flex flex-col sm:flex-row gap-3 max-w-lg ${center}`} noValidate>
+                <label htmlFor={`newsletter-email-${align}`} className="sr-only">Your email</label>
+                <input
+                    id={`newsletter-email-${align}`}
+                    type="email"
+                    name="EMAIL"
+                    required
+                    autoComplete="email"
+                    placeholder="Your email address"
+                    value={email}
+                    onChange={(e) => { setEmail(e.target.value); if (status === 'error') setStatus('idle'); }}
+                    className="flex-1 min-w-0 rounded-full border-2 border-anushka-200 bg-white px-5 py-3 text-gray-800 placeholder:text-gray-400 focus:border-anushka-500 focus:outline-none"
+                />
+                <button
+                    type="submit"
+                    disabled={status === 'sending'}
+                    className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-anushka-500 to-rose-500 px-7 py-3 font-semibold text-white shadow-[0_8px_32px_rgba(236,72,153,0.38)] transition-all hover:from-anushka-600 hover:to-rose-600 disabled:opacity-60"
+                >
+                    {status === 'sending' ? 'Joining…' : 'Join free'}
+                </button>
+            </form>
+            {status === 'error' && (
+                <p className="mt-3 text-sm text-rose-600" role="alert">Please enter a valid email address.</p>
+            )}
+        </div>
+    );
+}
+
+export default function EmailSignup() {
     return (
         <section id="newsletter" aria-label="Get Anushka's Rebirth notes by email" className="bg-white py-12 md:py-16 scroll-mt-16">
             <div className="container mx-auto px-6">
@@ -44,38 +86,7 @@ export default function EmailSignup() {
                     <p className="text-gray-600 mb-6">
                         Short, honest notes on confidence, healing and becoming your highest self. Free, and you can unsubscribe anytime.
                     </p>
-
-                    {status === 'done' ? (
-                        <p className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 font-semibold text-anushka-700 shadow" role="status">
-                            <Check className="h-5 w-5" aria-hidden="true" />
-                            You&apos;re in 🤍 Your first Rebirth note is on its way.
-                        </p>
-                    ) : (
-                        <form onSubmit={onSubmit} className="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto" noValidate>
-                            <label htmlFor="newsletter-email" className="sr-only">Your email</label>
-                            <input
-                                id="newsletter-email"
-                                type="email"
-                                name="EMAIL"
-                                required
-                                autoComplete="email"
-                                placeholder="Your email address"
-                                value={email}
-                                onChange={(e) => { setEmail(e.target.value); if (status === 'error') setStatus('idle'); }}
-                                className="flex-1 rounded-full border-2 border-anushka-200 bg-white px-5 py-3 text-gray-800 placeholder:text-gray-400 focus:border-anushka-500 focus:outline-none"
-                            />
-                            <button
-                                type="submit"
-                                disabled={status === 'sending'}
-                                className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-anushka-500 to-rose-500 px-7 py-3 font-semibold text-white transition-all hover:from-anushka-600 hover:to-rose-600 disabled:opacity-60"
-                            >
-                                {status === 'sending' ? 'Joining…' : 'Join free'}
-                            </button>
-                        </form>
-                    )}
-                    {status === 'error' && (
-                        <p className="mt-3 text-sm text-rose-600" role="alert">Please enter a valid email address.</p>
-                    )}
+                    <EmailSignupForm align="center" />
                 </div>
             </div>
         </section>
