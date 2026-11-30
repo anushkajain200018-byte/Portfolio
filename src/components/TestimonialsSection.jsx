@@ -8,7 +8,7 @@ import stories from '../stories.jsx';
 
 const TOPMATE_URL = 'https://topmate.io/anushka_jain10/';
 const TOPMATE_RATING = '4.9';
-const TOPMATE_BOOKINGS = '150+';
+const TOPMATE_BOOKINGS = '180+';
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 30 },

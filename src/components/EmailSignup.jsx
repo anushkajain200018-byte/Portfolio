@@ -37,7 +37,7 @@ export function EmailSignupForm({ align = 'left' }) {
         return (
             <p className={`inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 font-semibold text-anushka-700 shadow ${center}`} role="status">
                 <Check className="h-5 w-5" aria-hidden="true" />
-                You&apos;re in 🤍 Your first Rebirth note is on its way.
+                You&apos;re in 🤍 Check your inbox for your free guide.
             </p>
         );
     }
@@ -62,7 +62,7 @@ export function EmailSignupForm({ align = 'left' }) {
                     disabled={status === 'sending'}
                     className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-anushka-500 to-rose-500 px-7 py-3 font-semibold text-white shadow-[0_8px_32px_rgba(236,72,153,0.38)] transition-all hover:from-anushka-600 hover:to-rose-600 disabled:opacity-60"
                 >
-                    {status === 'sending' ? 'Joining…' : 'Join free'}
+                    {status === 'sending' ? 'Sending…' : 'Send me the guide'}
                 </button>
             </form>
             {status === 'error' && (
@@ -81,10 +81,10 @@ export default function EmailSignup() {
                         <Mail className="h-6 w-6" aria-hidden="true" />
                     </div>
                     <h2 className="text-2xl md:text-3xl font-bold font-serif bg-gradient-to-r from-anushka-700 to-rose-700 bg-clip-text text-transparent mb-2">
-                        Get my Rebirth notes in your inbox
+                        Get my free 7-Day Rebirth Starter
                     </h2>
                     <p className="text-gray-600 mb-6">
-                        Short, honest notes on confidence, healing and becoming your highest self. Free, and you can unsubscribe anytime.
+                        Seven small days to let go of the old you, sent straight to your inbox, plus short, honest Rebirth notes. Free, and you can unsubscribe anytime.
                     </p>
                     <EmailSignupForm align="center" />
                 </div>
