@@ -6,6 +6,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, BookOpen, Check, Sparkles, Video } from 'lucide-react';
 
 import TestimonialsSection from '../components/TestimonialsSection';
+import EmailSignup from '../components/EmailSignup';
 
 import profileBackground from '../assets/new-profile-backgroud.jpg';
 import storyPortrait from '../assets/Linkedin_Profile_4.png';
@@ -520,6 +521,8 @@ export default function HomePage() {
                     })}
                 </ul>
             </section>
+
+            <EmailSignup />
 
             {/* ══════════════════════════════════════════════════════════
                 WORK WITH ME — the guide and the 1:1 coaching call
