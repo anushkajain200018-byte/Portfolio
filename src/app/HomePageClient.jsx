@@ -43,8 +43,9 @@ const HERO = {
     headline: ['Turn your pain', 'into power.'],
     support:
         'Rebirth means reborn. Whoever you are and wherever you are starting from, we help you rebuild your life and build one you are proud of.',
-    reassurance: 'Free. One short note a day. Unsubscribe anytime.',
-    signupLead: 'Get my free Rebirth notes in your inbox:',
+    reassurance: 'Free, plus short Rebirth notes by email. Unsubscribe anytime.',
+    proof: '★ 4.9 on Topmate · 180+ sessions and guides booked',
+    signupLead: 'Get my free 7-Day Rebirth Starter guide, straight to your inbox:',
 };
 
 // The ways to work with Anushka, shown right under the hero.
@@ -282,6 +283,7 @@ export default function HomePage() {
         <div className="w-full max-w-md">
             <p className="text-sm font-semibold text-gray-700 mb-3">{HERO.signupLead}</p>
             <EmailSignupForm />
+            <p className="mt-3 text-sm font-medium text-anushka-700">{HERO.proof}</p>
         </div>
     );
 
